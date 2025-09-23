@@ -19,13 +19,16 @@ export default function ParcelStatus() {
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
-			const data = await response.json();
-			const parcelInfo = {
-				id: data.id,
-				status: data.completed ? "Delivered" : "In Transit",
-				title: data.title
-			};
-			setParcelData(parcelInfo);
+
+			const todo = await response.json();
+
+			const status = todo.completed ? "Delivered" : "In Transit";
+
+			setParcelData({
+				id: todo.id,
+				status,
+				updatedAt: new Date().toISOString()
+			})
 		} catch (err) {
 			setError(err.message);
 		} finally {
@@ -46,17 +49,18 @@ export default function ParcelStatus() {
 			{loading && <p>Loading...</p>}
 			{error && (
 				<>
-					<p>Error: {error}</p>
+					<p className="error">Error: {error}</p>
 					<button onClick={handleRefresh}>Retry</button>
 				</>
 			)}
-			{parcelData && !loading && !error && (
+			{parcelData ? (
 				<>
 					<p>ID: #{parcelData.id}</p>
-					<p>Status: <span className={parcelData.status.toLowerCase().replace(' ', '-')}>{parcelData.status}</span></p>
-					<button onClick={handleRefresh}>Refresh</button>
+					<p>Status: <span className={String(parcelData.status || '').toLowerCase().replace(' ', '-')}>{parcelData.status}</span></p>
+					<p>Last Updated: {new Date(parcelData.updatedAt).toLocaleTimeString()}</p>
+					<button type="button" onClick={handleRefresh}>Refresh</button>
 				</>
-			)}
+			):null}
 		</div>
 	)
 }

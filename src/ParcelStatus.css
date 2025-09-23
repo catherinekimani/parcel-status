@@ -7,14 +7,18 @@
 }
 
 button {
-	pad: 8px 16px;
+	padding: 8px 16px;
 	margin-top: 10px;
 	cursor: pointer;
 }
 
-.deliverd {
+.delivered {
 	color: green;
 	font-weight: bold;
+}
+
+.error {
+	color: #b00020;
 }
 
 .in-transit {
